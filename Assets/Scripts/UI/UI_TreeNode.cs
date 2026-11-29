@@ -6,23 +6,28 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 {
     private UI ui;
     private RectTransform rect;
+    private UI_SkillTree skillTree;
 
 
-    [SerializeField] private Skill_DataSO skillData;
-    [SerializeField] private string skillName;
-    [SerializeField] private Image skillIcon;
-    private string lockerColorHex = "#9F9797";
-    private Color lastColor;
+    [Header("Unlock details")]
+    public UI_TreeNode[] neededNodes; //解锁当前节点的前置节点
+    public UI_TreeNode[] conflictNodes; //解锁当前节点后不能解锁的节点
     public bool isUnlocked;
     public bool isLocked;
 
-
-
+    [Header("Skill details")]
+    [SerializeField] public Skill_DataSO skillData;
+    [SerializeField] private string skillName;
+    [SerializeField] private Image skillIcon;
+    [SerializeField] private int skillCost;
+    private string lockerColorHex = "#9F9797";
+    private Color lastColor;
 
     private void Awake()
     {
         ui = GetComponentInParent<UI>();
         rect = GetComponent<RectTransform>();
+        skillTree = GetComponentInParent<UI_SkillTree>();
 
         UpdateIconColor(GetColorByHex(lockerColorHex));
     }
@@ -31,18 +36,41 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         isUnlocked = true;
         UpdateIconColor(Color.white);
+        skillTree.RemoveSkillPoints(skillData.cost);
+        LockConflictNodes();
 
         //找到Player_SkillManager
         // 在 skill manager中解锁skill
     }
 
     //改变技能的视觉效果，解锁技能
-    private bool CanBeUnlocker()
+    private bool CanBeUnlock()
     {
         if (isUnlocked || isLocked)
             return false;
 
+        if(skillTree.EnoughSkillPoints(skillData.cost) == false)
+            return false;
+
+        foreach(var node in neededNodes)
+        {
+            if(node.isUnlocked == false)
+                return false;
+        }
+
+        foreach(var node in conflictNodes)
+        {
+            if (node.isUnlocked)
+                return false;
+        }
+
         return true;
+    }
+
+    private void LockConflictNodes()
+    {
+        foreach (var node in conflictNodes)
+            node.isLocked = true;
     }
 
     private void UpdateIconColor(Color color)
@@ -56,7 +84,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (CanBeUnlocker())
+        if (CanBeUnlock())
             Unlock();
         else
             Debug.Log("Cannot be unlocked.");
@@ -64,7 +92,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        ui.skillToolTip.ShowToolTip(true, rect,skillData);
+        ui.skillToolTip.ShowToolTip(true, rect,this);
 
         if (isUnlocked == false)
             UpdateIconColor(Color.white * .9f);
@@ -92,6 +120,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         skillName = skillData.displayName;
         skillIcon.sprite = skillData.icon;
+        skillCost = skillData.cost;
         gameObject.name = "UI TreeNode - " + skillData.displayName;
     }
 }
