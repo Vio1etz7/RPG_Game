@@ -38,7 +38,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         isUnlocked = false;
         isLocked = false;
-        
+
         UpdateIconColor(GetColorByHex(lockedColorHex));
 
         skillTree.AddSkillPoint(skillData.cost);
@@ -65,16 +65,16 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (isUnlocked || isLocked)
             return false;
 
-        if(skillTree.EnoughSkillPoints(skillData.cost) == false)
+        if (skillTree.EnoughSkillPoints(skillData.cost) == false)
             return false;
 
-        foreach(var node in neededNodes)
+        foreach (var node in neededNodes)
         {
-            if(node.isUnlocked == false)
+            if (node.isUnlocked == false)
                 return false;
         }
 
-        foreach(var node in conflictNodes)
+        foreach (var node in conflictNodes)
         {
             if (node.isUnlocked)
                 return false;
@@ -108,14 +108,11 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        ui.skillToolTip.ShowToolTip(true, rect,this);
+        ui.skillToolTip.ShowToolTip(true, rect, this);
 
 
-        if (isUnlocked || isLocked)
-            return;
-       
-            Color color = Color.white * .9f; color.a = 1f;
-            UpdateIconColor(color);
+        if (isUnlocked == false || isLocked == false)
+            ToggleNodeHighlight(true);
 
     }
 
@@ -123,17 +120,32 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         ui.skillToolTip.ShowToolTip(false, rect);
 
-        if (isUnlocked || isLocked)
-            return;
-    
-        UpdateIconColor(lastColor);
+        if (isUnlocked == false || isLocked == false)
+            ToggleNodeHighlight(false);
     }
 
+    private void ToggleNodeHighlight(bool highlight)
+    {
+        Color highlightColor = Color.white * .9f; highlightColor.a = 1f;
+        Color colorToApply = highlight ? highlightColor : lastColor;
+
+        UpdateIconColor(colorToApply);
+    }
     private Color GetColorByHex(string hexNumber)
     {
-        ColorUtility.TryParseHtmlString(hexNumber,out Color color);
-        
+        ColorUtility.TryParseHtmlString(hexNumber, out Color color);
+
         return color;
+    }
+
+    private void OnDisable()
+    {
+        if (isLocked)
+            UpdateIconColor(GetColorByHex(lockedColorHex));
+
+        if (isUnlocked)
+            UpdateIconColor(Color.white);
+
     }
 
     private void OnValidate()
