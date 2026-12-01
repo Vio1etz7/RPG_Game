@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05bca233dd8dcea4385e80e59ce7ecd2, type: 3}
   m_Name: Skill data - Deja Vu
   m_EditorClassIdentifier: 
-  cost: 0
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  cost: 3
+  skillType: 0
+  upgradeType: 2
+  displayName: Deja Vu
+  description: 'Create a time echo on arrival.
+
+    (inherit all upgrades of time
+    echo abilities)'
+  icon: {fileID: -866238806, guid: e3300ef3e32b1b74ea32b48742847f37, type: 3}

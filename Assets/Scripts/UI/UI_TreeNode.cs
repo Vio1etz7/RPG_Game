@@ -57,6 +57,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         //找到Player_SkillManager
         // 在 skill manager中解锁skill
+        skillTree.skillManager.GetSkillByType(skillData.skillType).SetSkillUpgrade(skillData.upgradeType);
     }
 
     //改变技能的视觉效果，解锁技能

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Skill data - Quick Dash
   m_EditorClassIdentifier: 
   cost: 0
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  displayName: Quick Dash
+  description: 'Dash to avoid attack.
+
+    You connot take damage while dashing.'
+  icon: {fileID: 1519811927, guid: e3300ef3e32b1b74ea32b48742847f37, type: 3}

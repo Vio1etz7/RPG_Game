@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05bca233dd8dcea4385e80e59ce7ecd2, type: 3}
   m_Name: Skill data - Time Lost Shard
   m_EditorClassIdentifier: 
-  cost: 0
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  cost: 2
+  skillType: 0
+  upgradeType: 3
+  displayName: Time Lost Shard
+  description: 'Create a shard before you dash.
+
+    (inherit all upgrades of Time
+    shard abilities)'
+  icon: {fileID: -1127575910, guid: e3300ef3e32b1b74ea32b48742847f37, type: 3}
