@@ -111,7 +111,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         ui.skillToolTip.ShowToolTip(true, rect, this);
 
 
-        if (isUnlocked == false || isLocked == false)
+        if (isUnlocked == false && isLocked == false)
             ToggleNodeHighlight(true);
 
     }
@@ -120,7 +120,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         ui.skillToolTip.ShowToolTip(false, rect);
 
-        if (isUnlocked == false || isLocked == false)
+        if (isUnlocked == false && isLocked == false)
             ToggleNodeHighlight(false);
     }
 

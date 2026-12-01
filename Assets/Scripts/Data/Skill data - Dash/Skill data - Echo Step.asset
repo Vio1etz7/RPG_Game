@@ -10,10 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05bca233dd8dcea4385e80e59ce7ecd2, type: 3}
-  m_Name: Skill data - Cleanse
+  m_Name: Skill data - Echo Step
   m_EditorClassIdentifier: 
   cost: 0
-  displayName: Cleanse
-  description: The Healing Wisp reduces the duration of negtive status effecti by
-    1 second.
+  displayName: 
+  description: 
   icon: {fileID: 0}
