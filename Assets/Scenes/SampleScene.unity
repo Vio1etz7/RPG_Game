@@ -15697,6 +15697,7 @@ GameObject:
   m_Component:
   - component: {fileID: 177574222}
   - component: {fileID: 177574223}
+  - component: {fileID: 177574224}
   m_Layer: 7
   m_Name: Skills_Holder
   m_TagString: Untagged
@@ -15734,6 +15735,23 @@ MonoBehaviour:
   skillType: 0
   upgradeType: 0
   cooldown: 3
+--- !u!114 &177574224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177574221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ce0c59e4d0402949994c9d0449e9e58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skillType: 0
+  upgradeType: 0
+  cooldown: 1
+  shardPrefab: {fileID: 1486528598182915758, guid: 13379126323b87c43976c3e34e0377bc, type: 3}
+  detonateTime: 2
 --- !u!1 &185507064
 GameObject:
   m_ObjectHideFlags: 0
@@ -20989,10 +21007,10 @@ GameObject:
   - component: {fileID: 1380910967}
   - component: {fileID: 1380910971}
   - component: {fileID: 1380910969}
-  - component: {fileID: 1380910970}
   - component: {fileID: 1380910972}
   - component: {fileID: 1380910973}
   - component: {fileID: 1380910974}
+  - component: {fileID: 1380910975}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -21140,26 +21158,6 @@ MonoBehaviour:
   kockbackDuration: 0.2
   heavyKnockbackDuration: 0.5
   heavyDamageThreshhold: 0.3
---- !u!114 &1380910970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380910963}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efd85b60a22773d4e95709674221b5d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  onDamageMaterial: {fileID: 2100000, guid: f6f159022e349dc4098c9dd7b2737029, type: 2}
-  onDamageVfxDuration: 0.15
-  hitVfxColor: {r: 0.9119816, g: 1, b: 0, a: 1}
-  hitVfx: {fileID: 967024899694092753, guid: 08d25c3d47899ac45a34fbef3753847d, type: 3}
-  hitCritVfx: {fileID: 4691600037495881067, guid: 1d69d1c121fbd0f4a875f8820dbbaf6c, type: 3}
-  electricityVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  chillVfx: {r: 0.3150943, g: 0.78082305, b: 1, a: 1}
-  burnVfx: {r: 1, g: 0.24705882, b: 0.09803922, a: 1}
 --- !u!114 &1380910971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21284,6 +21282,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cf3e9089610af84e93266048f00f3d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1380910975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380910963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba326fc49d38121459c43255d5df505c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onDamageMaterial: {fileID: 2100000, guid: f6f159022e349dc4098c9dd7b2737029, type: 2}
+  onDamageVfxDuration: 0.15
+  hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
+  hitVfx: {fileID: 967024899694092753, guid: 08d25c3d47899ac45a34fbef3753847d, type: 3}
+  hitCritVfx: {fileID: 4691600037495881067, guid: 1d69d1c121fbd0f4a875f8820dbbaf6c, type: 3}
+  chillVfx: {r: 0.42352942, g: 0.69803923, b: 1, a: 1}
+  burnVfx: {r: 1, g: 0, b: 0, a: 1}
+  electricityVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  imageEchoInterval: 0.06
+  imageEchoPrefab: {fileID: 3669039341739322222, guid: 235512f5de130264c94c4804caf73c86, type: 3}
 --- !u!1 &1383055093
 GameObject:
   m_ObjectHideFlags: 0
@@ -64833,9 +64853,9 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1984862423}
+  - {fileID: 1680551863}
   - {fileID: 2026977491}
   - {fileID: 1864911719}
-  - {fileID: 1680551863}
   - {fileID: 1111154036}
   m_Father: {fileID: 1850825888}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -65286,10 +65306,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 13447708}
-  - {fileID: 314122503}
-  - {fileID: 1547260829}
   - {fileID: 2113987972}
   - {fileID: 1220854865}
+  - {fileID: 314122503}
+  - {fileID: 1547260829}
   m_Father: {fileID: 1850825888}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
