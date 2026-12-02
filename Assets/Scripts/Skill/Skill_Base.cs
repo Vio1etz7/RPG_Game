@@ -14,9 +14,10 @@ public class Skill_Base : MonoBehaviour
         lastTimeUsed -= cooldown;
     }
     
-    public void SetSkillUpgrade(SkillUpgradeType upgrade)
+    public void SetSkillUpgrade(UpgradeData upgrade)
     {
-        upgradeType = upgrade;
+        upgradeType = upgrade.upgradeType;
+        cooldown = upgrade.cooldown;
     }
 
 
@@ -30,6 +31,8 @@ public class Skill_Base : MonoBehaviour
 
         return true;
     }
+
+    protected bool Unlocked(SkillUpgradeType upgradeToCheck) => upgradeType == upgradeToCheck;
 
     private bool OnCooldown() => Time.time < lastTimeUsed + cooldown;
     public void SetSkillCooldown() => lastTimeUsed = Time.time;

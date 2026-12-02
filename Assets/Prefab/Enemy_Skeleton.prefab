@@ -272,9 +272,9 @@ MonoBehaviour:
   hitVfxColor: {r: 1, g: 1, b: 1, a: 1}
   hitVfx: {fileID: 967024899694092753, guid: 08d25c3d47899ac45a34fbef3753847d, type: 3}
   hitCritVfx: {fileID: 4691600037495881067, guid: 1d69d1c121fbd0f4a875f8820dbbaf6c, type: 3}
-  electricityVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  chillVfx: {r: 0.3137255, g: 0.78039217, b: 1, a: 1}
+  chillVfx: {r: 0.42352942, g: 0.69803923, b: 1, a: 1}
   burnVfx: {r: 1, g: 0.24419627, b: 0.096226394, a: 1}
+  electricityVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   attackAlert: {fileID: 0}
 --- !u!114 &5232389316042161168
 MonoBehaviour:

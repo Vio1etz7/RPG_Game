@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Entity_VFX : MonoBehaviour
 {
-    private SpriteRenderer sr;
+    protected SpriteRenderer sr;
     private Entity entity;
 
     [Header("On Taking Damage VFX")]
@@ -16,11 +16,11 @@ public class Entity_VFX : MonoBehaviour
     [SerializeField] private Color hitVfxColor = Color.white;
     [SerializeField] private GameObject hitVfx;
     [SerializeField] private GameObject hitCritVfx;
-    [SerializeField] private Color electricityVfx = Color.yellow;
 
     [Header("Element Colors")]
     [SerializeField] private Color chillVfx = Color.cyan;
     [SerializeField] private Color burnVfx = Color.red;
+    [SerializeField] private Color electricityVfx = Color.yellow;
     private Color originalHitVfxColor;
 
 

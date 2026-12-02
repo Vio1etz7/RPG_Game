@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Skill data - Time Echo
   m_EditorClassIdentifier: 
   cost: 1
+  skillType: 1
+  upgradeType: 0
   displayName: Time Echo
   description: 'Create a Time echo of yourself
 
