@@ -18,7 +18,17 @@ MonoBehaviour:
   upgradeData:
     upgradeType: 10
     cooldown: 4
+    damageScaleData:
+      physical: 1
+      elemental: 1
+      chillDuration: 3
+      chillSlowMultiplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamgeScale: 1
+      shockCharge: 0.4
   displayName: Vital Anchor
   description: When you swap places with the Time Shard  your health reverts to the
     amount you had when the Time Shard was created.
-  icon: {fileID: 0}
+  icon: {fileID: -740632580, guid: e3300ef3e32b1b74ea32b48742847f37, type: 3}

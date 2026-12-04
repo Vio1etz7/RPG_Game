@@ -5,6 +5,7 @@ public class Entity_Combat : MonoBehaviour
     private Entity_VFX vfx;
     private Entity_Stats stats;
 
+    public DamageScaleData basicAttackScale;
 
     [Header("Target check")]
     [SerializeField] private Transform targetCheck;
@@ -34,13 +35,15 @@ public class Entity_Combat : MonoBehaviour
             if (damagable == null)
                 continue;
 
+            ElementalEffectData effectData = new ElementalEffectData(stats, basicAttackScale);
+
             float elementalDamage = stats.GetElementalDamage(out ElementType element);
             float damage = stats.GetPhysicalDamage(out bool isCrit);
 
             bool targetGotHit = damagable.TakeDamage(damage, elementalDamage,element, transform);
-            
-            if(element != ElementType.None)
-                ApplyStatusEffect(target.transform,element);
+
+            if (element != ElementType.None)
+                target.GetComponent<Entity_StatusHandler>().ApplyStatusEffect(element, effectData);
 
             if (targetGotHit)
             {
@@ -50,30 +53,7 @@ public class Entity_Combat : MonoBehaviour
         }
     }
 
-    public void ApplyStatusEffect(Transform target,ElementType element,float scaleFactor = 1f)
-    {
-        Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
-        if (statusHandler == null)
-            return;
-        
-        if (element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice) )
-            statusHandler.ApplyChillEffect(defaultDuration, chillSlowMultiplier);
-        
-        
-        if(element == ElementType.Fire && statusHandler.CanBeApplied(ElementType.Fire))
-        {
-            scaleFactor = fireScale;
-            float fireDamage = stats.offense.fireDamage.GetValue() * scaleFactor;
-            statusHandler.ApplyBurnEffect(defaultDuration, fireDamage);
-        }
 
-        if(element == ElementType.Lightning && statusHandler.CanBeApplied(ElementType.Lightning))
-        {
-            scaleFactor = lightningScale;
-            float lightningDamage = stats.offense.lightningDamage.GetValue() * scaleFactor;
-            statusHandler.ApplyElectrifyEffect(defaultDuration, lightningDamage,electrifyChargeBuildUp);
-        }
-    }
 
     protected Collider2D[] GetDetectedColliders()
     {

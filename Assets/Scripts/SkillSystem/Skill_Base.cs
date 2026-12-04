@@ -4,6 +4,8 @@ public class Skill_Base : MonoBehaviour
 {
     public Player player { get; private set; }
 
+    public DamageScaleData damageScaleData { get; private set; }
+
     [Header("General details")]
     [SerializeField] protected SkillType skillType;
     [SerializeField] protected SkillUpgradeType upgradeType;
@@ -20,11 +22,12 @@ public class Skill_Base : MonoBehaviour
     {
 
     }
-    
+
     public void SetSkillUpgrade(UpgradeData upgrade)
     {
         upgradeType = upgrade.upgradeType;
         cooldown = upgrade.cooldown;
+        damageScaleData = upgrade.damageScaleData;
     }
 
 
