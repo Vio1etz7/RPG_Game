@@ -26,7 +26,7 @@ public class SkillObject_Base : MonoBehaviour
             damagable.TakeDamage(physicalDamage, elementalDamage, element, transform);
 
             if (element != ElementType.None)
-                target.GetComponent<Entity_StatusHandler>().ApplyStatusEffect(element,effectData);
+                target.GetComponent<Entity_StatusHandler>()?.ApplyStatusEffect(element,effectData);
 
         }
     }
