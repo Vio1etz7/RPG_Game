@@ -7,7 +7,7 @@ public class Entity_Health : MonoBehaviour , IDamagable
     private Slider healthBar;
     private Entity entity;
     private Entity_VFX entityVfx;
-    private Entity_Stats entitystats;
+    private Entity_Stats entityStats;
 
     [SerializeField] protected float currentHealth;
     [SerializeField] protected bool isDead;
@@ -29,10 +29,10 @@ public class Entity_Health : MonoBehaviour , IDamagable
     {
         entity = GetComponent<Entity>();
         entityVfx = GetComponent<Entity_VFX>();
-        entitystats = GetComponent<Entity_Stats>();
+        entityStats = GetComponent<Entity_Stats>();
         healthBar = GetComponentInChildren<Slider>();
 
-        currentHealth = entitystats.GetMaxHealth();
+        currentHealth = entityStats.GetMaxHealth();
         UpdateHealthBar();
 
         InvokeRepeating(nameof(RegenerateHealth), 0, regeneInterval);
@@ -52,10 +52,10 @@ public class Entity_Health : MonoBehaviour , IDamagable
         Entity_Stats attackerStats = damageDealer.GetComponent<Entity_Stats>();
         float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0f;
 
-        float mitigation = entitystats.GetArmorMitigation(armorReduction);
+        float mitigation = entityStats.GetArmorMitigation(armorReduction);
         float physicalDamageTaken = damage * (1 - mitigation);
 
-        float resistance = entitystats.GetElementalResistance(element);
+        float resistance = entityStats.GetElementalResistance(element);
         float elementalDamageTaken = elementalDamage * (1 - resistance);
 
         TakeKnockback(damageDealer, physicalDamageTaken);
@@ -65,13 +65,13 @@ public class Entity_Health : MonoBehaviour , IDamagable
     }
 
 
-    private bool AttackEvaded() => UnityEngine.Random.Range(0, 101) < entitystats.GetEvasion();
+    private bool AttackEvaded() => UnityEngine.Random.Range(0, 101) < entityStats.GetEvasion();
 
     private void RegenerateHealth()
     {
         if (canRegenerateHealth == false) return;
 
-        float regenAmount = entitystats.resources.healthRegen.GetValue();
+        float regenAmount = entityStats.resources.healthRegen.GetValue();
         IncreaseHealth(regenAmount);
     }
 
@@ -80,7 +80,7 @@ public class Entity_Health : MonoBehaviour , IDamagable
         if (isDead) return;
 
         float newHealth = currentHealth + healAmount;
-        float maxHealth = entitystats.GetMaxHealth();
+        float maxHealth = entityStats.GetMaxHealth();
 
         currentHealth = Mathf.Min(newHealth, maxHealth);
         UpdateHealthBar();
@@ -102,12 +102,20 @@ public class Entity_Health : MonoBehaviour , IDamagable
         entity.EntityDeath(); 
     }
 
+    public float GetHealthPercent() => currentHealth / entityStats.GetMaxHealth();
+
+    public void SetHealthToPercent(float percent)
+    {
+        currentHealth = entityStats.GetMaxHealth() * Mathf.Clamp01(percent);
+        UpdateHealthBar();
+    }
+
     private void UpdateHealthBar()
     {
         if (healthBar == null)
             return;
 
-        healthBar.value = currentHealth / entitystats.GetMaxHealth();
+        healthBar.value = currentHealth / entityStats.GetMaxHealth();
     }
 
     private void TakeKnockback(Transform damageDealer, float finalDamage)
@@ -132,5 +140,5 @@ public class Entity_Health : MonoBehaviour , IDamagable
 
     private float CalculateDuration(float damage) => IsHeavyDamage(damage) ? heavyKnockbackDuration : kockbackDuration;
 
-    private bool IsHeavyDamage(float damage) => damage / entitystats.GetMaxHealth() > heavyDamageThreshhold;
+    private bool IsHeavyDamage(float damage) => damage / entityStats.GetMaxHealth() > heavyDamageThreshhold;
 }

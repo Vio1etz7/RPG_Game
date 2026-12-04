@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Skill_Base : MonoBehaviour
 {
+    public Player player { get; private set; }
+
     [Header("General details")]
     [SerializeField] protected SkillType skillType;
     [SerializeField] protected SkillUpgradeType upgradeType;
@@ -11,6 +13,7 @@ public class Skill_Base : MonoBehaviour
     protected virtual void Awake()
     {
         lastTimeUsed -= cooldown;
+        player = GetComponentInParent<Player>();
     }
 
     public virtual void TryUseSkill()
@@ -41,7 +44,7 @@ public class Skill_Base : MonoBehaviour
 
     protected bool Unlocked(SkillUpgradeType upgradeToCheck) => upgradeType == upgradeToCheck;
 
-    private bool OnCooldown() => Time.time < lastTimeUsed + cooldown;
+    protected bool OnCooldown() => Time.time < lastTimeUsed + cooldown;
     public void SetSkillCooldown() => lastTimeUsed = Time.time;
     private void ResetCooldownBy(float cooldownReduction) => lastTimeUsed += cooldownReduction;
     private void ResetCooldown() => lastTimeUsed = Time.time;

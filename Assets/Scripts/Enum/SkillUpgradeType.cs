@@ -14,5 +14,5 @@ public enum SkillUpgradeType
     Shard_MoveToEnemy, //碎片会移动到最近的敌人
     Shard_MultiCast, // 碎片可充能，最多N次
     Shard_Teleport, // 你可以与最后生成的碎片交换位置
-    Shard_TeleportAndHeal  // 当你与最后生成的碎片交换位置时，你的生命值会恢复为生成碎片时的生命值（艾克R    ）
+    Shard_TeleportHpRewind  // 当你与最后生成的碎片交换位置时，你的生命值会恢复为生成碎片时的生命值（艾克R    ）
 }

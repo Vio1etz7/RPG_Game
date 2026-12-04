@@ -20,4 +20,4 @@ MonoBehaviour:
     cooldown: 3
   displayName: Mirror Shard
   description: Time shard now has 3 charges.
-  icon: {fileID: 0}
+  icon: {fileID: 363645266, guid: e3300ef3e32b1b74ea32b48742847f37, type: 3}
